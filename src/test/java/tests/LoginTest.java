@@ -162,6 +162,25 @@ public void testInvalidUserName() {
 
         Assert.assertEquals(actualError, expectedError);
     }
+    @Test(priority = 8)
+    public void verifyLoginIsCaseSensitive2() {
+        WebElement userNameField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("username")));
+        userNameField.clear();
+        userNameField.sendKeys("admin"); // lowercase instead of Admin
+
+        WebElement passwordField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("password")));
+        passwordField.clear();
+        passwordField.sendKeys("admin123");
+
+        WebElement loginButton = wait.until(ExpectedConditions.elementToBeClickable(By.tagName("button")));
+        loginButton.click();
+
+        String expectedError = "Invalid credentials";
+        String actualError = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//p[text()='Invalid credentials']"))).getText();
+
+        Assert.assertEquals(actualError, expectedError);
+    }
 
     @AfterMethod
     public void tearDown(){
