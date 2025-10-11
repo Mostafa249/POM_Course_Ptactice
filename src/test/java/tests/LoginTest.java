@@ -1,5 +1,6 @@
 package tests;
 
+
 import io.qameta.allure.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -18,8 +19,8 @@ import pages.LoginPage;
 import java.time.Duration;
 import java.util.List;
 
-@Epic("Login Module")
-@Feature("Login Feature")
+@Epic("Register and login")
+@Feature("Login")
 public class LoginTest {
     WebDriver driver;
     Wait<WebDriver> wait;
@@ -47,12 +48,12 @@ public class LoginTest {
     }
 
     @Test(priority = 1)
-    @Severity(SeverityLevel.CRITICAL)
+    @Severity(SeverityLevel.BLOCKER)
     @Story("Valid user can log in successfully")
     @Description("Test to verify user login using correct username and password")
     public void testValidLogin() {
-        loginPage.enterUserName("Admin");
-        loginPage.enterPassword("admin123");
+        loginPage.enterUserName(validUserName);
+        loginPage.enterPassword(validPassword);
         loginPage.clickLogin();
 
         dashboardPage = new DashboardPage(driver);
@@ -62,9 +63,12 @@ public class LoginTest {
 
 
 @Test(priority = 2)
+@Severity(SeverityLevel.CRITICAL)
+@Story("Valid user can log in successfully")
+@Description("Test to verify user login using invalid username and valid password")
 public void testInvalidUserName() {
-    loginPage.enterUserName("InvalidUser");
-    loginPage.enterPassword("admin123");
+    loginPage.enterUserName(invalidUserName);
+    loginPage.enterPassword(validPassword);
     loginPage.clickLogin();
 
     String actualError = loginPage.getInvalidCredsMessage();
