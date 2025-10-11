@@ -29,19 +29,21 @@ public class LoginPage {
     }
 
     //--------------- Actions ------------------
-    @Step("Enter username: {username}")
+    @Step("Enter user name")
     public void enterUserName(String name) {
         WebElement userName = wait.until(ExpectedConditions.visibilityOfElementLocated(userNameField));
         userName.clear();
         userName.sendKeys(name);
     }
 
+    @Step("Enter password")
     public void enterPassword(String userPassword) {
         WebElement password = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField));
         password.clear();
         password.sendKeys(userPassword);
     }
 
+    @Step("Click on login button")
     public void clickLogin() {
         WebElement login = wait.until(ExpectedConditions.elementToBeClickable(loginButton));
         login.click();
