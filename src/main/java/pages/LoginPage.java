@@ -37,7 +37,7 @@ public class LoginPage {
         userName.sendKeys(name);
     }
 
-    @Step("Enter password")
+
     public void enterPassword(String userPassword) {
         WebElement password = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField));
         password.clear();
