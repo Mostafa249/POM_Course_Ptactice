@@ -1,5 +1,6 @@
 package pages;
 
+
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -29,28 +30,32 @@ public class LoginPage {
     }
 
     //--------------- Actions ------------------
-    @Step("Enter username: {username}")
+    @Step("Enter user name")
     public void enterUserName(String name) {
         WebElement userName = wait.until(ExpectedConditions.visibilityOfElementLocated(userNameField));
         userName.clear();
         userName.sendKeys(name);
     }
 
+    @Step("Enter password")
     public void enterPassword(String userPassword) {
         WebElement password = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField));
         password.clear();
         password.sendKeys(userPassword);
     }
 
+    @Step("Click login button")
     public void clickLogin() {
         WebElement login = wait.until(ExpectedConditions.elementToBeClickable(loginButton));
         login.click();
     }
 
+    @Step("Get invalid credentials message")
     public String getInvalidCredsMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(invalidCredsMessage)).getText();
     }
 
+    @Step("Get required field message")
     public String getRequiredMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(requiredMessage)).getText();
     }
